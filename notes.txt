@@ -1,0 +1,31 @@
+draft milestones and user stories: 
+
+Milestones: 
+build MVP, refactor codebase
+
+requirements: 
+the system shall notify user if temperature is lower than 16°C or higher than 20°C
+the system shall notify user if humidity is lower than 40% or higher than 60%
+the system shall notify user of sound above 50 decibels
+the system shall notify user of the presence of motion in the room above [threshold]
+the system shall notify user of the level of light [threshold]
+
+user stories (set as issues in the repo):
+As a parent, I want to see the current temperature in my child's room so that I know that they are safe.
+As a parent, I want to see and hear and alert if my child's room temperature is too high or too low so that I can intervene.
+
+As a parent, I want to see the current humidity in my child's room so that I know that they are safe.
+As a parent, I want to see and hear and alert if my child's room humidity is too high or too low so that I can intervene.
+
+As a parent, I want to see and hear and alert if there are new sounds in my child's room so that I can investigate.
+
+As a parent, I want to see and hear and alert if there is new motion in my child's room. so that I can investigate
+
+
+TA questions:
+1. important to breakdown requirements as specified in his slides (different from the requirements class)?
+2. regular time and place for weekly meetings?
+3. how to document within gitlab
+4. minimum milestones / requirements / user stories? 
+5. minimum user stories per requirement?
+6. divide tasks -- broker / user / sensors / how to separate? 
