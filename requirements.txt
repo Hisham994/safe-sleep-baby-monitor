@@ -21,11 +21,4 @@ As a parent, I want to see and hear and alert if there are new sounds in my chil
 
 As a parent, I want to see and hear and alert if there is new motion in my child's room. so that I can investigate
 
-
-TA questions:
-1. important to breakdown requirements as specified in his slides (different from the requirements class)?
-2. regular time and place for weekly meetings?
-3. how to document within gitlab
-4. minimum milestones / requirements / user stories? 
-5. minimum user stories per requirement?
-6. divide tasks -- broker / user / sensors / how to separate? 
+As a parent, I want to dismiss alerts when I have addressed them so that I am not bothered by them unnecessarily.
