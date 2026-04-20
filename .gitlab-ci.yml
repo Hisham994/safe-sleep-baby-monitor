@@ -4,6 +4,8 @@ stages:
 test:
   stage: test
   image: python:3.11
+  tags:
+    - docker  # Chalmers常用的tag
   before_script:
     - pip install -r requirements.txt
   script:
