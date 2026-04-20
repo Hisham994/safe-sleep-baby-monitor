@@ -1,0 +1,7 @@
+# Ignore local VS Code settings and Arduino build files
+
+.vscode/
+.DS_Store
+__pycache__/
+*.pyc
+build/
