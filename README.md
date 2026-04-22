@@ -52,4 +52,23 @@ Phase 5: The "First Connection" Test
 
 
 
+----------------- To connect the sensors ----------------
 
+1. In order to test on your laptop, make sure the Arduino libraries are installed by running the commands below in terminal:
+arduino-cli lib update-index
+arduino-cli lib install "PubSubClient"
+arduino-cli lib install "DHT sensor library"
+arduino-cli lib install "Adafruit Unified Sensor"
+arduino-cli core update-index
+arduino-cli core install Seeeduino:samd
+
+2. Connect Wio Terminal as Phase 5 above.
+
+3. Light Sensor: No wiring needed.
+Loudness Sensor: Plug the cable into the right Grove port of Wio Terminal.
+Temperature&Humidity Sensor (DHT11): Use the cable with 4 pin wires on one side!!
+    Red Wire -> 3V3
+    Black wire -> GND
+    Yellow wire -> D0
+    See the link below for reference:
+    https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/
