@@ -72,3 +72,10 @@ Temperature&Humidity Sensor (DHT11): Use the cable with 4 pin wires on one side!
     Yellow wire -> D0
     See the link below for reference:
     https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/
+
+--------------------Threshold_Checker-------------------------
+
+For this code to run, make sure you have installed the YAML library in your terminal:
+
+Bash
+pip install pyyaml

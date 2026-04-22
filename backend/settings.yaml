@@ -1,0 +1,15 @@
+# Baby Room Sleep Environment Configuration
+# Threshold for each sensor
+
+thresholds:
+  temperature:
+    min: 18.0
+    max: 24.0
+  light:
+    max: 50.0   # Lux (Anything above this is too bright for sleep)
+  loudness:
+    max: 65.0   # dB (Noise level threshold)
+
+# Reliability Settings
+# How many consecutive exceeded readings before notifying the user.
+strike_limit: 3
