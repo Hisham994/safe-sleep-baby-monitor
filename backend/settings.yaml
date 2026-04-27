@@ -8,7 +8,7 @@ thresholds:
   light:
     max: 50.0   # Lux (Anything above this is too bright for sleep)
   loudness:
-    max: 65.0   # dB (Noise level threshold)
+    max: 40.0   # dB (Noise level threshold)
 
 # Reliability Settings
 # How many consecutive exceeded readings before notifying the user.
