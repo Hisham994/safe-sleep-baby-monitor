@@ -2,8 +2,8 @@
 #include <PubSubClient.h>
 #include <DHT.h>
 
-const char* WIFI_SSID      = "..."; //name of your WIFI
-const char* WIFI_PASSWORD  = "..."; //password of WIFI
+const char* WIFI_SSID      = "LCtest"; //name of your WIFI
+const char* WIFI_PASSWORD  = "test123456"; //password of WIFI
 const char* MQTT_BROKER    = "broker.hivemq.com";
 const int   MQTT_PORT      = 1883;
 const char* CLIENT_ID      = "wio-terminal-multi-sensor";

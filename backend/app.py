@@ -75,14 +75,14 @@ class ThresholdChecker:
         if sensor_type:
             if is_bad:
                 self.strike_counts[sensor_type] += 1
-                print(f"ALERT PENDING: {sensor_type} is out of range ({val}). "
-                      f"Strike {self.strike_counts[sensor_type]}/{self.strike_limit}")
+                #print(f"ALERT PENDING: {sensor_type} is out of range ({val}). "
+                #      f"Strike {self.strike_counts[sensor_type]}/{self.strike_limit}")
                 
                 # Only call trigger_alert when the strike limit is exactly reached
-                if self.strike_counts[sensor_type] == self.strike_limit:
+                if self.strike_counts[sensor_type] >= self.strike_limit:
                     trigger_alert(sensor_type, val)
-            else:
-                # Reset strikes if we get a single 'good' reading
-                if self.strike_counts[sensor_type] > 0:
-                    print(f"RESOLVED: {sensor_type} returned to safe range. Resetting strikes.")
-                self.strike_counts[sensor_type] = 0
+                #else:
+                    # Reset strikes if we get a single 'good' reading
+                #    if self.strike_counts[sensor_type] > 0:
+                #        print(f"RESOLVED: {sensor_type} returned to safe range. Resetting strikes.")
+                #    self.strike_counts[sensor_type] = 0
