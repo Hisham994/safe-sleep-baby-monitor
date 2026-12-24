@@ -1,81 +1,114 @@
-Team Setup Checklist: Wio Terminal & VS Code
+# Safe Sleep Baby Monitor
 
-Phase 1: The Tools
+An IoT-based baby room monitoring project developed as part of a university software engineering course.
 
-Every member needs to install these three things:
+The system uses a Seeed Wio Terminal to collect environmental sensor readings and transmit them to a Python backend through MQTT. The backend evaluates readings against configurable thresholds and generates alerts when environmental conditions exceed the defined limits.
 
-1.	Arduino CLI: CLI installation guide: https://git.chalmers.se/peldszus/dit114-ci-workshop
-2.	Note: Create a folder at C:\ArduinoCLI, move the .exe there, and copy the path.
+## Features
 
-Phase 2: VS Code Configuration(Adding Arduino Extension)
+- Temperature monitoring using a DHT11 sensor.
+- Light monitoring using the Wio Terminal's built-in light sensor.
+- Loudness monitoring using an analog sensor.
+- MQTT communication through the HiveMQ broker.
+- Configurable environmental thresholds using YAML.
+- Detection of abnormal sensor readings.
+- Alert generation and JSON-based storage.
+- MQTT reconnection handling.
 
-1.	Open VS Code and install the Arduino Community Edition (Identifier : vscode-arduino.vscode-arduino-community).
-2.	Open Settings (Ctrl + ,) and search for arduino.path.
-3.	Paste your path: C:\ArduinoCLI (check the file path locally, usually in Programfiles)
-4.	Search for arduino.commandPath and type: arduino-cli.exe.
-5.	Search for arduino.useArduinoCli and tick the box.
-6.	Restart VS Code.
+## Technologies
 
-Phase 3: Teaching VS Code about Wio Terminal
-Open the VS Code Terminal and run these two commands():
+- **Programming:** Python, C++
+- **Hardware:** Seeed Wio Terminal, DHT11 and analog sensors
+- **Communication:** MQTT, HiveMQ
+- **Backend:** Python, PyYAML, Paho MQTT
+- **Data storage:** JSON
+- **Development tools:** VS Code, Arduino CLI, Git
 
-1.	arduino-cli core update-index
+## System Architecture
 
- Eg:"C:\Users\Harshani\Desktop\SEM\software_engineering\system_development\baby-room-monitor\safe-sleep-baby> arduino-cli core update-index"
+1. **Sensor Layer:** The Wio Terminal collects temperature, light and loudness readings.
+2. **Communication Layer:** Sensor readings are published to MQTT topics through HiveMQ.
+3. **Backend Layer:** A Python MQTT subscriber receives the readings and passes them to a threshold checker.
+4. **Alert Layer:** When readings exceed configured thresholds for the specified number of consecutive readings, alerts are generated and stored in JSON.
 
-2.	arduino-cli core install seeeduino:samd
+## Project Structure
 
-Eg:"C:\Users\Harshani\Desktop\SEM\software_engineering\system_development\baby-room-monitor\safe-sleep-baby> arduino-cli core install seeeduino:samd"
+```text
+safe-sleep-baby/
+├── backend/
+│   ├── alert.py
+│   ├── app.py
+│   ├── data_storage_json.py
+│   ├── settings.yaml
+│   ├── subscriber.py
+│   └── alerts.json
+├── firmware/
+│   └── arduino/
+│       └── arduino.ino
+├── frontend/
+├── alerts.json
+├── requirements.txt
+└── README.md
+```
 
-Phase 4: The Project structure that you have cloned should look like this.
+## Configuration
 
-safe-sleep-baby/ (Root)
-├── .gitignore              <-- The file we just created
-├── README.md               <-- Instructions for the team
-├── firmware/               <-- ALL Wio Terminal code goes here
-│   └── baby_monitor_src/   <-- Folder name MUST match .ino name
-│       └── baby_monitor_src.ino
-├── backend/                <-- Python / Flask code
-│   └── app.py
-├── frontend/               <-- HTML / CSS / JS files
-│   └── index.html
-└── docs/                   <-- Diagrams, Circuit maps, or Requirements
+Sensor thresholds are configured in `backend/settings.yaml`.
 
-Phase 5: The "First Connection" Test
+Current default thresholds:
 
-1.	Connect the Wio Terminal via USB.
-2.	In the bottom blue bar of VS Code:
-3.	Click Select Board → Type and select "Seeduino Wio Terminal".
-⦁	Click Select Port → Select your COM port(USB).
-1.	Open a .ino file and click the Upload Arrow (top right).
-2.	If the bottom terminal says [Done] Uploading, you are ready to code!Project Structure
+| Sensor | Threshold |
+|---|---|
+| Temperature | 18–24 °C |
+| Light | Maximum 50 lux |
+| Loudness | Maximum 40 dB |
 
+The system uses three consecutive out-of-range readings as its alert threshold.
 
+## Installation
 
------------------ To connect the sensors ----------------
+### 1. Clone the repository
 
-1. In order to test on your laptop, make sure the Arduino libraries are installed by running the commands below in terminal:
-arduino-cli lib update-index
-arduino-cli lib install "PubSubClient"
-arduino-cli lib install "DHT sensor library"
-arduino-cli lib install "Adafruit Unified Sensor"
-arduino-cli core update-index
-arduino-cli core install Seeeduino:samd
+```bash
+git clone YOUR_REPOSITORY_URL
+cd safe-sleep-baby
+```
 
-2. Connect Wio Terminal as Phase 5 above.
+### 2. Install Python dependencies
 
-3. Light Sensor: No wiring needed.
-Loudness Sensor: Plug the cable into the right Grove port of Wio Terminal.
-Temperature&Humidity Sensor (DHT11): Use the cable with 4 pin wires on one side!!
-    Red Wire -> 3V3
-    Black wire -> GND
-    Yellow wire -> D0
-    See the link below for reference:
-    https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/
+```bash
+pip install -r requirements.txt
+```
 
---------------------Threshold_Checker-------------------------
+### 3. Configure the hardware
 
-For this code to run, make sure you have installed the YAML library in your terminal:
+- Connect the Wio Terminal.
+- Connect the DHT11 sensor to D0.
+- Connect the loudness sensor to the appropriate Grove port.
+- Use the built-in light sensor.
 
-Bash
-pip install pyyaml
+### 4. Configure Wi-Fi
+
+Update the Wi-Fi placeholders in `firmware/arduino/arduino.ino` with your local network credentials. Do not commit real credentials.
+
+### 5. Upload the firmware
+
+Use Arduino CLI or the VS Code Arduino extension to compile and upload the firmware to the Wio Terminal.
+
+### 6. Start the backend
+
+From the `backend` directory:
+
+```bash
+python subscriber.py
+```
+
+The backend connects to HiveMQ and listens for incoming sensor readings.
+
+## Project Context
+
+Developed as a collaborative university project focused on software engineering, IoT integration, sensor communication, backend development and environmental monitoring.
+
+## Current Implementation
+
+The repository contains the sensor firmware and Python MQTT backend. The frontend directory is currently reserved for future development.
