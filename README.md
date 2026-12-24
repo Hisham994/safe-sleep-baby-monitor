@@ -26,10 +26,28 @@ The system uses a Seeed Wio Terminal to collect environmental sensor readings an
 
 ## System Architecture
 
-1. **Sensor Layer:** The Wio Terminal collects temperature, light and loudness readings.
-2. **Communication Layer:** Sensor readings are published to MQTT topics through HiveMQ.
-3. **Backend Layer:** A Python MQTT subscriber receives the readings and passes them to a threshold checker.
-4. **Alert Layer:** When readings exceed configured thresholds for the specified number of consecutive readings, alerts are generated and stored in JSON.
+The system consists of four main components:
+
+```mermaid
+flowchart TD
+    A["Wio Terminal<br/>Temperature, Light and Loudness Sensors"]
+    B["HiveMQ MQTT Broker"]
+    C["Python MQTT Subscriber"]
+    D["Threshold Checker"]
+    E["YAML Configuration<br/>Sensor Thresholds"]
+    F["Alert Handler"]
+    G[("JSON Alert Storage")]
+
+    A -->|Sensor readings| B
+    B -->|MQTT messages| C
+    C --> D
+    E -->|Threshold settings| D
+    D -->|Abnormal readings| F
+    F --> G
+
+    ```
+
+The Wio Terminal collects sensor readings and publishes them through MQTT. The Python backend checks incoming readings against configurable thresholds and stores alerts in JSON format.
 
 ## Project Structure
 
